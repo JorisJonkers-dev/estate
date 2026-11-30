@@ -11,7 +11,7 @@ spec:
   interval: 10m
   url: oci://ghcr.io/jorisjonkers-dev/render/litellm
   ref:
-    digest: sha256:e3ac7cb48f30744bd099e662e0f52d71ae8bb1d54c5273e96f6344c50385af04
+    digest: sha256:fe25d2245d6e37c10bda3351efa995f9463d56e4bb279724ebb0df929bf4b802
   secretRef:
     name: render-pull
   verify:
@@ -29,9 +29,9 @@ metadata:
     app.kubernetes.io/managed-by: deploy-kit
   annotations:
     event.toolkit.fluxcd.io/repository: JorisJonkers-dev/litellm
-    event.toolkit.fluxcd.io/sha: ea8fd69286e6b3c9e417384988c9606acfb2d980
+    event.toolkit.fluxcd.io/sha: 3e7520f1fc25291be5a86a789575d983b32d6551
     event.toolkit.fluxcd.io/environment: production
-    event.toolkit.fluxcd.io/version: 1.20.0
+    event.toolkit.fluxcd.io/version: 2.0.0
     event.toolkit.fluxcd.io/url: https://litellm.jorisjonkers.dev
 spec:
   interval: 10m
