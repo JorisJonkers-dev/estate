@@ -11,7 +11,7 @@ spec:
   interval: 10m
   url: oci://ghcr.io/jorisjonkers-dev/render/observability
   ref:
-    digest: sha256:5d4c64c09f46fa9945d87c23bce7adaa247ef1fe9f0b051325726feb47a53097
+    digest: sha256:cd548bcacef451a68502d9dadb6b00774b620d0b99ba349220d570fbee14fa06
   secretRef:
     name: render-pull
   verify:
@@ -29,9 +29,9 @@ metadata:
     app.kubernetes.io/managed-by: deploy-kit
   annotations:
     event.toolkit.fluxcd.io/repository: JorisJonkers-dev/estate
-    event.toolkit.fluxcd.io/sha: 309e548c2ded837b17f4199fd1cf05333f4edbd3
+    event.toolkit.fluxcd.io/sha: eeeae8fe1189f7c726867e3d3c50cf2eff6d5465
     event.toolkit.fluxcd.io/environment: production
-    event.toolkit.fluxcd.io/version: 0.51.0
+    event.toolkit.fluxcd.io/version: 0.55.0
     event.toolkit.fluxcd.io/url: https://grafana.jorisjonkers.dev
 spec:
   interval: 10m
