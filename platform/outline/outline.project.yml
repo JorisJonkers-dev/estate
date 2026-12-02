@@ -68,8 +68,11 @@ applications:
           site: frankfurt
 
         replicas:
-          count: 2
-          reason: Two pods survive a crash mid-edit; collaboration state syncs through valkey.
+          count: 1
+          reason: >-
+            Frankfurt is a single node, so a second pod there guards only a process crash, and
+            during a cutover the canary and the primary both run there: two replicas needed 4Gi
+            at once and left the new primary Pending.
 
         writablePaths: [/tmp]
 
