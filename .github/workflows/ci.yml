@@ -37,7 +37,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: JorisJonkers-dev/github-workflows/actions/setup-package-proxy@03112a3764e49ff73ceaf13ae542ed1dbb6bc14d # v0.51.1
+      - uses: JorisJonkers-dev/github-workflows/actions/setup-package-proxy@44af6285162c11ae9e9ed0cba70ad1507886b347 # v0.51.2
         with:
           token: ${{ secrets.PACKAGES_PROXY_TOKEN }}
           require-package-proxy: true
