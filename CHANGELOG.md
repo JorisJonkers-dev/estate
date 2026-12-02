@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.55.1](https://github.com/JorisJonkers-dev/estate/compare/v0.55.0...v0.55.1) (2026-12-02)
+
+
+### Bug Fixes
+
+* run outline in Frankfurt again, beside Postgres and valkey ([#404](https://github.com/JorisJonkers-dev/estate/issues/404)) ([e5052c7](https://github.com/JorisJonkers-dev/estate/commit/e5052c75316ea6dced32490c0c3ca5237a33d240))
+
 ## [0.55.0](https://github.com/JorisJonkers-dev/estate/compare/v0.54.0...v0.55.0) (2026-11-30)
 
 
