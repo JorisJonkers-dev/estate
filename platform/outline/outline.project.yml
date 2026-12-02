@@ -67,12 +67,9 @@ applications:
           cpu: 300m
           site: frankfurt
 
-        replicas:
-          count: 1
-          reason: >-
-            Frankfurt is a single node, so a second pod there guards only a process crash, and
-            during a cutover the canary and the primary both run there: two replicas needed 4Gi
-            at once and left the new primary Pending.
+        # One replica, the derived default. Frankfurt is a single node, so a second pod there
+        # guards only a process crash, and during a cutover the canary and the primary both run
+        # there: two replicas needed 4Gi at once and left the new primary Pending.
 
         writablePaths: [/tmp]
 
