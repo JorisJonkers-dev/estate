@@ -83,7 +83,7 @@ jobs:
       contents: read
       packages: write
       id-token: write
-    uses: JorisJonkers-dev/github-workflows/.github/workflows/publish-fragment.yml@03112a3764e49ff73ceaf13ae542ed1dbb6bc14d # v0.51.1
+    uses: JorisJonkers-dev/github-workflows/.github/workflows/publish-fragment.yml@44af6285162c11ae9e9ed0cba70ad1507886b347 # v0.51.2
     with:
       require-package-proxy: true
       project-file: ${{ matrix.project-file }}
