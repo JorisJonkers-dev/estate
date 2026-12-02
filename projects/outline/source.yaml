@@ -11,7 +11,7 @@ spec:
   interval: 10m
   url: oci://ghcr.io/jorisjonkers-dev/render/outline
   ref:
-    digest: sha256:66bfc4477a2f6e4359bb9597cbbaabd4723e2228519185db0982a1c23a6820b4
+    digest: sha256:456f3cd84d70dfd147be437f5bd274f088e40886280c1ffb4a0c91cf98c236ea
   secretRef:
     name: render-pull
   verify:
@@ -29,9 +29,9 @@ metadata:
     app.kubernetes.io/managed-by: deploy-kit
   annotations:
     event.toolkit.fluxcd.io/repository: JorisJonkers-dev/estate
-    event.toolkit.fluxcd.io/sha: 78350b536011f9d00dfb1ef153854f1308cb3f09
+    event.toolkit.fluxcd.io/sha: c938f404987f3c4d4633812013682eb57ca255b6
     event.toolkit.fluxcd.io/environment: production
-    event.toolkit.fluxcd.io/version: 0.41.0
+    event.toolkit.fluxcd.io/version: 0.55.1
     event.toolkit.fluxcd.io/url: https://notes.jorisjonkers.dev
 spec:
   interval: 10m
