@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.55.2](https://github.com/JorisJonkers-dev/estate/compare/v0.55.1...v0.55.2) (2026-12-03)
+
+
+### Bug Fixes
+
+* run one outline pod, so a cutover fits on the Frankfurt node ([#406](https://github.com/JorisJonkers-dev/estate/issues/406)) ([a17e399](https://github.com/JorisJonkers-dev/estate/commit/a17e399d070ee6243170c37f6eebde7972894b0f))
+
 ## [0.55.1](https://github.com/JorisJonkers-dev/estate/compare/v0.55.0...v0.55.1) (2026-12-02)
 
 
