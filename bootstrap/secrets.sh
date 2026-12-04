@@ -2014,12 +2014,14 @@ section_auth_api() {
     result auth-api "not deployed"
     return 0
   fi
+  # The estate delivers auth-api (deploy-kit): each client secret is an env entry of its
+  # container, read from the auth-api-auth-api Secret.
   template=$($KUBECTL -n auth-system get deploy auth-api \
-    -o jsonpath='{.spec.template.metadata.annotations.vault\.hashicorp\.com/agent-inject-template-auth-api\.env}')
+    -o jsonpath='{.spec.template.spec.containers[*].env[*].name}')
   for entry in "${CLIENTS[@]}"; do
     IFS='|' read -r id redirect env_name <<<"$entry"
     if [[ "$template" != *"$env_name"* ]]; then
-      note "auth-api's template has no $env_name yet: fleet-infra's change adding it rolls auth-api when it merges"
+      note "auth-api's container has no $env_name yet: release auth-api with the client in deploy/env/auth-api/base.env, and wait for the rollout"
       missing+=" $id"
     elif [[ " ${AUTH_WRITTEN[*]} " == *" $id "* ]]; then
       restart=yes
