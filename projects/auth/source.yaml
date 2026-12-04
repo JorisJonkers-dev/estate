@@ -13,7 +13,7 @@ spec:
   interval: 10m
   url: oci://ghcr.io/jorisjonkers-dev/render/auth
   ref:
-    digest: sha256:b02dc714ba11f44c4c9568c70e8c41e9ff57731b78580007b1d33801eb6d3623
+    digest: sha256:dde9c4ab50c1829578b699fb94e98b5104ce6cfe25f4f8710df20f64e2611b0d
   secretRef:
     name: render-pull
   verify:
