@@ -11,7 +11,7 @@ spec:
   interval: 10m
   url: oci://ghcr.io/jorisjonkers-dev/render/omnigent
   ref:
-    digest: sha256:f8721d133bb2108939dbac1dd0a0f64d24620b63f3ef8d72c1af08504aa488da
+    digest: sha256:7610c73b258108db9c199d68f2d8c26854d9ae79965cf5273958e457d5abe0bf
   secretRef:
     name: render-pull
   verify:
@@ -29,9 +29,9 @@ metadata:
     app.kubernetes.io/managed-by: deploy-kit
   annotations:
     event.toolkit.fluxcd.io/repository: JorisJonkers-dev/omnigent-fleet
-    event.toolkit.fluxcd.io/sha: 64392c4661aaa8c9bf4bf2ea1b125352a0674543
+    event.toolkit.fluxcd.io/sha: efc5f458fdc90ff869ac6d41e2a1c8ba3f560c87
     event.toolkit.fluxcd.io/environment: production
-    event.toolkit.fluxcd.io/version: 0.1.1
+    event.toolkit.fluxcd.io/version: 0.1.2
     event.toolkit.fluxcd.io/url: https://omnigent.jorisjonkers.dev
 spec:
   interval: 10m
@@ -50,13 +50,3 @@ spec:
     - name: apps-data
     - name: apps-edge
     - name: apps-secrets
-  patches:
-    - patch: |
-        apiVersion: apps/v1
-        kind: Deployment
-        metadata:
-          name: any
-          annotations:
-            kustomize.toolkit.fluxcd.io/force: Enabled
-      target:
-        kind: Deployment
