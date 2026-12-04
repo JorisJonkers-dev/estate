@@ -71,6 +71,7 @@ SECTIONS=(
   "tribelt|tribelt's OIDC client secret"
   "grimoire|grimoire's S3 and VAPID key pairs and OIDC client secret"
   "findability-explorer|the Findability Explorer's OIDC client secret and Anthropic API key"
+  "omnigent|Omnigent's OIDC client secret and its sign-in cookie secret"
   "overleaf|Overleaf's session and invite secrets and the latex@ mail password"
   "mail|Stalwart's recovery admin, the user:password pair its server reads, from its admin login"
   "hermes|the Hermes Agent's provider keys and its Hindsight token"
@@ -890,6 +891,35 @@ section_tribelt() {
   oidc_client tribelt https://tribelt.jorisjonkers.dev/auth/callback platform/tribelt oidc.client_secret hex32
   generated_check tribelt-system/keys session_key visitor_hmac_key
   result tribelt "checked"
+}
+
+# ── omnigent ──────────────────────────────────────────────────────────────
+# The Omnigent server's sign-in document, which its project file grants its
+# Process a read (JorisJonkers-dev/omnigent-fleet deploy/omnigent.project.yml).
+# The client secret is the other copy of auth-api's auth.clients.omnigent.secret.
+# The cookie secret seals the server's sign-in cookie: kept where it exists,
+# because a new one signs every browser out, and minted only where missing.
+OMNIGENT_KV_PATH="omnigent/omnigent"
+section_omnigent() {
+  local doc cookie
+  oidc_client omnigent https://omnigent.jorisjonkers.dev/auth/callback \
+    "$OMNIGENT_KV_PATH" oidc_client_secret hex32
+  doc=$(kv_load "$OMNIGENT_KV_PATH")
+  cookie=$(kv_field "$doc" oidc_cookie_secret)
+  if [[ ${#cookie} -ge 32 ]]; then
+    ok "secret/$OMNIGENT_KV_PATH → oidc_cookie_secret exists ($(fp "$cookie"))"
+  else
+    cookie=$(hex32)
+    if confirm "secret/$OMNIGENT_KV_PATH has no cookie secret. Write a new one ($(fp "$cookie"))?"; then
+      printf '%s' "$cookie" | kv_set "$OMNIGENT_KV_PATH" oidc_cookie_secret
+      doc=$(kv_load "$OMNIGENT_KV_PATH")
+      [[ "$(kv_field "$doc" oidc_cookie_secret)" == "$cookie" ]] || die "the cookie secret does not read back"
+      ok "secret/$OMNIGENT_KV_PATH → oidc_cookie_secret = $(fp "$cookie")"
+    else
+      later "Omnigent has no cookie secret: re-run secrets.sh --only omnigent"
+    fi
+  fi
+  result omnigent "checked"
 }
 
 # ── grimoire ──────────────────────────────────────────────────────────────
@@ -2026,7 +2056,7 @@ section_auth_api() {
 }
 
 # ── run ───────────────────────────────────────────────────────────────────
-CLIENT_SECTIONS=" estate-dashboard tribelt grimoire findability-explorer litellm "
+CLIENT_SECTIONS=" estate-dashboard tribelt grimoire findability-explorer omnigent litellm "
 any_client=""
 for name in "${SELECTED[@]}"; do [[ "$CLIENT_SECTIONS" == *" $name "* ]] && any_client=yes; done
 TOTAL_STAGES=$(( 1 + ${#SELECTED[@]} ))
@@ -2059,6 +2089,7 @@ for CURRENT_SECTION in "${SELECTED[@]}"; do
     tribelt) section_tribelt ;;
     grimoire) section_grimoire ;;
     findability-explorer) section_findability_explorer ;;
+    omnigent) section_omnigent ;;
     overleaf) section_overleaf ;;
     mail) section_mail ;;
     hermes) section_hermes ;;
