@@ -13,7 +13,7 @@ spec:
   interval: 10m
   url: oci://ghcr.io/jorisjonkers-dev/render/home-portal
   ref:
-    digest: sha256:7ba395976821d39337057cf95f1da82194b84f9de5a4fb18809bf73c7814fce1
+    digest: sha256:4c79f405f8022413e294d75a35d6f0896f913649161fbe0c38c3ec0fbebdcdd0
   secretRef:
     name: render-pull
   verify:
@@ -31,9 +31,9 @@ metadata:
     app.kubernetes.io/managed-by: deploy-kit
   annotations:
     event.toolkit.fluxcd.io/repository: JorisJonkers-dev/home-portal
-    event.toolkit.fluxcd.io/sha: b4cf20e66d655c231b10560b96d4aac7cf6f5272
+    event.toolkit.fluxcd.io/sha: ad1270679699d7792c6524c80484feafbc2493b5
     event.toolkit.fluxcd.io/environment: production
-    event.toolkit.fluxcd.io/version: 0.15.3
+    event.toolkit.fluxcd.io/version: 0.16.0
     event.toolkit.fluxcd.io/url: https://jorisjonkers.dev
 spec:
   interval: 10m
