@@ -10,7 +10,7 @@ apiVersion: state.jorisjonkers.dev/v1
 kind: ClusterState
 schemaVersion: 1.0.0
 cluster: "production"
-capturedAt: "2026-12-04T18:47:25Z"
+capturedAt: "2026-12-04T19:07:26Z"
 bindings:
   - { claim: "alertmanager-data", node: "frankfurt-contabo-1" }
   - { claim: "alertmanager-metrics-stack-alertmanager-db-alertmanager-metrics-stack-alertmanager-0", node: "frankfurt-contabo-1" }
@@ -43,6 +43,7 @@ bindings:
   - { claim: "mongo-data-mongo-0", node: "frankfurt-contabo-1" }
   - { claim: "n8n-data", node: "frankfurt-contabo-1" }
   - { claim: "observability-backups", node: "frankfurt-contabo-1" }
+  - { claim: "omnigent-artifacts", node: "frankfurt-contabo-1" }
   - { claim: "overleaf-redis-data", node: "frankfurt-contabo-1" }
   - { claim: "overleaf-scratch", node: "enschede-t1000-1" }
   - { claim: "packages-cache", node: "frankfurt-contabo-1" }
@@ -121,6 +122,7 @@ placements:
   - { process: "node-metrics", node: "enschede-gtx-960m-1" }
   - { process: "node-metrics", node: "enschede-t1000-1" }
   - { process: "node-metrics", node: "frankfurt-contabo-1" }
+  - { process: "omnigent", node: "frankfurt-contabo-1" }
   - { process: "otel-collector", node: "enschede-gtx-960m-1" }
   - { process: "outline", node: "frankfurt-contabo-1" }
   - { process: "outline-primary", node: "frankfurt-contabo-1" }
