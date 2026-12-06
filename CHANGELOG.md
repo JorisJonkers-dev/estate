@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.56.0](https://github.com/JorisJonkers-dev/estate/compare/v0.55.2...v0.56.0) (2026-12-06)
+
+
+### Features
+
+* Omnigent's sign-in secrets and its participant entry ([#409](https://github.com/JorisJonkers-dev/estate/issues/409)) ([a2da61c](https://github.com/JorisJonkers-dev/estate/commit/a2da61c13a9616f8b8cdc5db6841356cd949efa4))
+* **packages:** RubyGems through the gate, and secrets.sh reads auth-api's live client env ([#412](https://github.com/JorisJonkers-dev/estate/issues/412)) ([23c4a53](https://github.com/JorisJonkers-dev/estate/commit/23c4a5397d27e0c423901e761af186becde619b1))
+
 ## [0.55.2](https://github.com/JorisJonkers-dev/estate/compare/v0.55.1...v0.55.2) (2026-12-03)
 
 
