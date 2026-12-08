@@ -281,8 +281,8 @@ images:
     gid: 1001
     version: "1.10.0"
   # git-pkgs/proxy v0.11.0 with the estate's patches, built by JorisJonkers-dev/packages-proxy:
-  # a multi-arch index. Its patch moves npm's dist-tags.latest by semver order when the
-  # cooldown holds latest back. It runs as uid 1000, as upstream's image does.
+  # a multi-arch index. Its patch only acts when a cooldown is configured, which the estate no
+  # longer does. It runs as uid 1000, as upstream's image does.
   git-pkgs-proxy:
     repository: ghcr.io/jorisjonkers-dev/packages-proxy
     digest: "sha256:6f18393893c1442a2e9b9d551921dd7447a022df75a1821ddfeeb243063779d2"

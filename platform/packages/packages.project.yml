@@ -2,10 +2,10 @@
 # (JorisJonkers-dev/estate#334, part of JorisJonkers-dev/workspace#167).
 #
 # It runs git-pkgs/proxy, a pull-through proxy for Maven, the Gradle Plugin Portal, Go, npm,
-# PyPI and Cargo that never lists or serves a version published less than 7 days ago, and for
-# container images (Docker Hub, ghcr.io, gcr.io, quay.io), Alpine and Debian packages, which
-# the proxy's cooldown does not cover. Go and Gradle have no client-side minimum release age,
-# so their builds resolve through it. The image
+# PyPI and Cargo, and for container images (Docker Hub, ghcr.io, gcr.io, quay.io), Alpine and
+# Debian packages. It serves every release at once: the 7-day release age is each package
+# manager's own setting and Renovate's (renovate-config: Release Age And Vulnerability Fixes),
+# so a vulnerability fix is not held back here. The image
 # is JorisJonkers-dev/packages-proxy's build of a pinned git-pkgs/proxy release with the
 # estate's patches. This file publishes with the Platform document, on this repository's
 # releases, and its image is in images.lock.yml.
@@ -107,8 +107,8 @@ applications:
             delivery: env
             rotation: { tolerates: restart }
 
-        # The cache: artifacts, cached metadata and the SQLite database with the publish times
-        # the cooldown reads. Losing it costs refetching from upstream, nothing else.
+        # The cache: artifacts, cached metadata and the proxy's SQLite database. Losing it costs
+        # refetching from upstream, nothing else.
         volumes:
           - claim: packages-cache
             mountAt: /data
@@ -116,7 +116,7 @@ applications:
             durability: reconstructible
 
         # The Frankfurt node: the only one on the public tier, with 352GiB of SSD.
-        # Full npm packuments are held in memory while they are filtered, up to 200MB each.
+        # Full npm packuments are held in memory, up to 200MB each.
         placement:
           memory: 1Gi
           cpu: 200m
