@@ -192,7 +192,7 @@ jobs:
           ref: ${{ github.ref_name }}
           persist-credentials: false
 
-      - uses: JorisJonkers-dev/github-workflows/actions/setup-package-proxy@44af6285162c11ae9e9ed0cba70ad1507886b347 # v0.51.2
+      - uses: JorisJonkers-dev/github-workflows/actions/setup-package-proxy@56598a9e4b6f2f184570c56f0b324e8ec2a4cd80 # v0.52.0
         with:
           token: ${{ secrets.PACKAGES_PROXY_TOKEN }}
           require-package-proxy: true
