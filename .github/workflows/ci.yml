@@ -37,7 +37,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: JorisJonkers-dev/github-workflows/actions/setup-package-proxy@56598a9e4b6f2f184570c56f0b324e8ec2a4cd80 # v0.52.0
+      - uses: JorisJonkers-dev/github-workflows/actions/setup-package-proxy@v1
         with:
           token: ${{ secrets.PACKAGES_PROXY_TOKEN }}
           require-package-proxy: true
@@ -61,13 +61,16 @@ jobs:
       # isolated by composition. So the two share a minor.
       - name: Publish Fragment packs at the toolkit's minor
         run: |
-          ref="$(grep -oE 'publish-fragment\.yml@[0-9a-f]{40}' .github/workflows/release.yml | cut -d@ -f2)"
-          [ -n "$ref" ] || { echo "::error::release.yml pins no Publish Fragment commit"; exit 1; }
+          # release.yml calls github-workflows at its major tag, which every release moves, so a
+          # deploy-kit minor in github-workflows reaches every participant at once: this fails
+          # until toolkit.yml composes with that minor.
+          ref="$(grep -oE 'publish-fragment\.yml@[A-Za-z0-9._-]+' .github/workflows/release.yml | head -n 1 | cut -d@ -f2)"
+          [ -n "$ref" ] || { echo "::error::release.yml calls no Publish Fragment"; exit 1; }
           packs="$(curl -fsSL "https://raw.githubusercontent.com/JorisJonkers-dev/github-workflows/${ref}/tools/deploy-kit/package.json" \
             | jq -er '.devDependencies["@jorisjonkers-dev/deploy-kit"]')"
           composes="$(yq -er '."deploy-kit"' toolkit.yml)"
           [ "${packs%.*}" = "${composes%.*}" ] \
-            || { echo "::error::Publish Fragment packs with deploy-kit ${packs}, toolkit.yml composes with ${composes}: move release.yml's pin to a github-workflows release on ${composes%.*}"; exit 1; }
+            || { echo "::error::Publish Fragment packs with deploy-kit ${packs}, toolkit.yml composes with ${composes}: move toolkit.yml to deploy-kit ${packs%.*} (github-workflows@${ref} packs every participant's fragment with it)"; exit 1; }
       - name: Pull every other participant's newest fragment
         env:
           OWNER: jorisjonkers-dev
