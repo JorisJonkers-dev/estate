@@ -74,8 +74,6 @@ jobs:
           - project-file: platform/outline/outline.project.yml
             validate-with: platform/outline/env
             validate-with-fragments: auth
-          - project-file: platform/packages/packages.project.yml
-            validate-with: platform/packages/env platform/packages/config
           - project-file: platform/utility/utility.project.yml
             validate-with: platform/utility/env platform/utility/config
             validate-with-fragments: auth
@@ -85,11 +83,9 @@ jobs:
       id-token: write
     uses: JorisJonkers-dev/github-workflows/.github/workflows/publish-fragment.yml@v1
     with:
-      require-package-proxy: true
       project-file: ${{ matrix.project-file }}
       version: ${{ needs.release-please.outputs.tag_name }}
       validate-with: ${{ matrix.validate-with || '' }}
       validate-with-fragments: ${{ matrix.validate-with-fragments || '' }}
     secrets:
       ESTATE_DISPATCH_APP_PRIVATE_KEY: ${{ secrets.ESTATE_DISPATCH_APP_PRIVATE_KEY }}
-      PACKAGES_PROXY_TOKEN: ${{ secrets.PACKAGES_PROXY_TOKEN }}
