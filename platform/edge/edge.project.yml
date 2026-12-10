@@ -35,8 +35,7 @@ applications:
           websecure: 8443
           admin: 8080
         # It idles at 88Mi (2026-10-29), but it is the one listener for every
-        # public host, packages.jorisjonkers.dev among them, and CI runs open
-        # many connections at once. 1Gi is headroom, not a measurement: memory
+        # public host. 1Gi is headroom, not a measurement: memory
         # is request and limit both. CPU is a request only (deploy-kit derives
         # no CPU limit), so 500m is a scheduling reservation, not a cap.
         placement:
