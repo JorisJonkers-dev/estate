@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.57.0](https://github.com/JorisJonkers-dev/estate/compare/v0.56.0...v0.57.0) (2026-12-12)
+
+
+### Features
+
+* remove the packages Project ([#417](https://github.com/JorisJonkers-dev/estate/issues/417)) ([7fff934](https://github.com/JorisJonkers-dev/estate/commit/7fff934e6012827c10ba86cbf4c7af0df3c2e6a7))
+
 ## [0.56.0](https://github.com/JorisJonkers-dev/estate/compare/v0.55.2...v0.56.0) (2026-12-08)
 
 
