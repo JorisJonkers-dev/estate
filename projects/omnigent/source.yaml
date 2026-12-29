@@ -11,7 +11,7 @@ spec:
   interval: 10m
   url: oci://ghcr.io/jorisjonkers-dev/render/omnigent
   ref:
-    digest: sha256:0e6d48f5d5f58491bab63f16198409790faa49682aee24346589d2274c99ee3e
+    digest: sha256:4e95700dfed897cb9255da193f0b603cfc9601ece3d763d1c9d4286ef925eb86
   secretRef:
     name: render-pull
   verify:
@@ -29,9 +29,9 @@ metadata:
     app.kubernetes.io/managed-by: deploy-kit
   annotations:
     event.toolkit.fluxcd.io/repository: JorisJonkers-dev/omnigent-fleet
-    event.toolkit.fluxcd.io/sha: 91865fa09347e80693881e2c34777dda639cf5f4
+    event.toolkit.fluxcd.io/sha: 5270c76f8964166c5f8c140e4c99dc841eb6c34f
     event.toolkit.fluxcd.io/environment: production
-    event.toolkit.fluxcd.io/version: 0.2.0
+    event.toolkit.fluxcd.io/version: 0.3.0
     event.toolkit.fluxcd.io/url: https://omnigent.jorisjonkers.dev
 spec:
   interval: 10m
