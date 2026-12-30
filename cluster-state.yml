@@ -10,7 +10,7 @@ apiVersion: state.jorisjonkers.dev/v1
 kind: ClusterState
 schemaVersion: 1.0.0
 cluster: "production"
-capturedAt: "2026-12-30T17:54:12Z"
+capturedAt: "2026-12-30T21:04:11Z"
 bindings:
   - { claim: "alertmanager-data", node: "frankfurt-contabo-1" }
   - { claim: "alertmanager-metrics-stack-alertmanager-db-alertmanager-metrics-stack-alertmanager-0", node: "frankfurt-contabo-1" }
@@ -80,12 +80,15 @@ bindings:
 placements:
   - { process: "adguard-primary", node: "enschede-gtx-960m-1" }
   - { process: "adguard-primary", node: "enschede-t1000-1" }
+  - { process: "alloy", node: "enschede-gtx-960m-1" }
   - { process: "alloy", node: "enschede-t1000-1" }
   - { process: "auth-api-primary", node: "enschede-gtx-960m-1" }
   - { process: "auth-api-primary", node: "enschede-t1000-1" }
+  - { process: "auth-api-primary", node: "frankfurt-contabo-1" }
   - { process: "auth-ui-primary", node: "frankfurt-contabo-1" }
   - { process: "bazarr", node: "enschede-t1000-1" }
   - { process: "collector", node: "frankfurt-contabo-1" }
+  - { process: "estate-dashboard-primary", node: "enschede-gtx-960m-1" }
   - { process: "estate-dashboard-primary", node: "enschede-t1000-1" }
   - { process: "external-dns", node: "frankfurt-contabo-1" }
   - { process: "findability-explorer-primary", node: "frankfurt-contabo-1" }
@@ -97,7 +100,9 @@ placements:
   - { process: "gpu-metrics", node: "enschede-gtx-960m-1" }
   - { process: "gpu-metrics", node: "enschede-t1000-1" }
   - { process: "grafana", node: "frankfurt-contabo-1" }
+  - { process: "grafana-operator", node: "enschede-gtx-960m-1" }
   - { process: "grafana-operator", node: "enschede-t1000-1" }
+  - { process: "grimoire", node: "enschede-gtx-960m-1" }
   - { process: "grimoire", node: "enschede-t1000-1" }
   - { process: "headlamp-primary", node: "enschede-gtx-960m-1" }
   - { process: "hindsight-api-primary", node: "enschede-gtx-960m-1" }
@@ -109,10 +114,14 @@ placements:
   - { process: "immich-server", node: "enschede-t1000-1" }
   - { process: "jellyfin", node: "enschede-t1000-1" }
   - { process: "jellyseerr", node: "enschede-gtx-960m-1" }
+  - { process: "karakeep", node: "enschede-gtx-960m-1" }
   - { process: "karakeep", node: "enschede-t1000-1" }
   - { process: "karakeep-chrome-primary", node: "enschede-t1000-1" }
+  - { process: "karakeep-chrome-primary", node: "frankfurt-contabo-1" }
   - { process: "karakeep-search", node: "frankfurt-contabo-1" }
+  - { process: "kube-state-metrics-primary", node: "enschede-gtx-960m-1" }
   - { process: "kube-state-metrics-primary", node: "enschede-t1000-1" }
+  - { process: "l4-controller", node: "enschede-gtx-960m-1" }
   - { process: "l4-controller", node: "enschede-t1000-1" }
   - { process: "l4-speaker", node: "enschede-gtx-960m-1" }
   - { process: "l4-speaker", node: "enschede-t1000-1" }
@@ -123,11 +132,13 @@ placements:
   - { process: "node-metrics", node: "enschede-t1000-1" }
   - { process: "node-metrics", node: "frankfurt-contabo-1" }
   - { process: "omnigent", node: "frankfurt-contabo-1" }
+  - { process: "otel-collector", node: "enschede-gtx-960m-1" }
   - { process: "otel-collector", node: "enschede-t1000-1" }
   - { process: "outline", node: "frankfurt-contabo-1" }
   - { process: "outline-primary", node: "frankfurt-contabo-1" }
   - { process: "overleaf", node: "enschede-t1000-1" }
   - { process: "postgres", node: "frankfurt-contabo-1" }
+  - { process: "prometheus-operator", node: "enschede-gtx-960m-1" }
   - { process: "prometheus-operator", node: "enschede-t1000-1" }
   - { process: "prowlarr", node: "enschede-gtx-960m-1" }
   - { process: "pyroscope", node: "enschede-gtx-960m-1" }
