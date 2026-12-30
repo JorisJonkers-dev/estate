@@ -10,7 +10,7 @@ apiVersion: state.jorisjonkers.dev/v1
 kind: ClusterState
 schemaVersion: 1.0.0
 cluster: "production"
-capturedAt: "2026-12-30T17:44:12Z"
+capturedAt: "2026-12-30T17:54:12Z"
 bindings:
   - { claim: "alertmanager-data", node: "frankfurt-contabo-1" }
   - { claim: "alertmanager-metrics-stack-alertmanager-db-alertmanager-metrics-stack-alertmanager-0", node: "frankfurt-contabo-1" }
@@ -86,7 +86,7 @@ placements:
   - { process: "auth-ui-primary", node: "frankfurt-contabo-1" }
   - { process: "bazarr", node: "enschede-t1000-1" }
   - { process: "collector", node: "frankfurt-contabo-1" }
-  - { process: "estate-dashboard-primary", node: "enschede-gtx-960m-1" }
+  - { process: "estate-dashboard-primary", node: "enschede-t1000-1" }
   - { process: "external-dns", node: "frankfurt-contabo-1" }
   - { process: "findability-explorer-primary", node: "frankfurt-contabo-1" }
   - { process: "flagger", node: "frankfurt-contabo-1" }
@@ -98,7 +98,7 @@ placements:
   - { process: "gpu-metrics", node: "enschede-t1000-1" }
   - { process: "grafana", node: "frankfurt-contabo-1" }
   - { process: "grafana-operator", node: "enschede-t1000-1" }
-  - { process: "grimoire", node: "enschede-gtx-960m-1" }
+  - { process: "grimoire", node: "enschede-t1000-1" }
   - { process: "headlamp-primary", node: "enschede-gtx-960m-1" }
   - { process: "hindsight-api-primary", node: "enschede-gtx-960m-1" }
   - { process: "hindsight-control-plane-primary", node: "frankfurt-contabo-1" }
@@ -116,7 +116,7 @@ placements:
   - { process: "l4-controller", node: "enschede-t1000-1" }
   - { process: "l4-speaker", node: "enschede-gtx-960m-1" }
   - { process: "l4-speaker", node: "enschede-t1000-1" }
-  - { process: "litellm-primary", node: "enschede-t1000-1" }
+  - { process: "litellm-primary", node: "frankfurt-contabo-1" }
   - { process: "loki", node: "enschede-t1000-1" }
   - { process: "n8n", node: "frankfurt-contabo-1" }
   - { process: "node-metrics", node: "enschede-gtx-960m-1" }
@@ -147,4 +147,4 @@ placements:
   - { process: "tribelt-primary", node: "enschede-gtx-960m-1" }
   - { process: "valkey", node: "frankfurt-contabo-1" }
   - { process: "vault", node: "frankfurt-contabo-1" }
-  - { process: "vault-secrets-operator", node: "enschede-gtx-960m-1" }
+  - { process: "vault-secrets-operator", node: "frankfurt-contabo-1" }
